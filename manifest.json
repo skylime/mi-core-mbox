@@ -1,11 +1,11 @@
 {
   "name": "core-mbox",
-  "version": "20.1.0",
+  "version": "25.4.0",
   "description": "core.io Mailbox Server",
   "organization": "SkyLime",
   "brand": "Instance",
   "homepage": "https://github.com/skylime/mi-core-mbox",
-  "base": "208f9314-29cf-4bec-9d8b-c0697d00c929",
+  "base": "85f29291-a7d4-4ac4-91fb-671bd1dd4fa2",
   "customer_metadata": {
     "admin_authorized_keys": {
       "type": "text",
@@ -82,6 +82,10 @@
     "trusted_proxies": {
       "type": "text",
       "description": "add dovecot variable with trusted networks (space separated list)"
+    },
+    "mbox_groupware": {
+      "type": "text",
+      "description": "true to enable groupware features (shared mailboxes via IMAP ACL, '/' hierarchy separator)"
     }
   }
 }

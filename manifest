@@ -1,8 +1,0 @@
-name="core-mbox"
-organization="SkyLime"
-brand="Instance"
-version="20.1.0"
-description="core.io Mailbox Server"
-homepage="https://github.com/skylime/mi-core-mbox"
-users="root admin"
-base="208f9314-29cf-4bec-9d8b-c0697d00c929"

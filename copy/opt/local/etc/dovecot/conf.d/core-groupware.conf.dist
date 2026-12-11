@@ -1,0 +1,32 @@
+# Shared mailboxes, enabled with mdata mbox_groupware=true
+
+# Shared namespaces need an explicit inbox namespace and "/" as separator,
+# because "." breaks on usernames like first.last@domain.tld
+namespace inbox {
+	inbox = yes
+	separator = /
+	prefix =
+}
+
+mail_plugins = $mail_plugins acl
+
+protocol imap {
+	mail_plugins = $mail_plugins imap_acl
+}
+
+plugin {
+	acl = vfile
+	acl_shared_dict = file:/var/mail/.shared/shared-mailboxes.db
+
+	# Sharing INBOX shares all folders without their own ACL
+	acl_defaults_from_inbox = yes
+}
+
+namespace shared {
+	type = shared
+	separator = /
+	prefix = shared/%%u/
+	location = maildir:/var/mail/%%d/%%n/maildir:INDEXPVT=~/shared/%%u
+	subscriptions = no
+	list = children
+}

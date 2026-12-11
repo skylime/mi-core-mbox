@@ -1,9 +1,6 @@
 dovecot
 dovecot-pigeonhole
 redis
-py37-redis
-znapzend
+py313-redis
 spiped
 nodejs
-npm
-base64

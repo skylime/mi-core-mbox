@@ -1,5 +1,34 @@
 # Changelog
 
+## 25.4.0
+
+### New
+
+* Version bump to latest core-base release. [Thomas Merkel]
+* Support shared mailboxes via IMAP ACL, enabled with mdata mbox_groupware=true. [Thomas Merkel]
+
+  Users can share their mailbox or single folders with other users, also
+  across domains. Shared mailboxes show up below shared/<user@domain>/.
+  Sharing INBOX shares all folders without their own ACL. Read/unread state
+  is kept per user.
+
+  With groupware enabled the IMAP hierarchy separator changes from "." to
+  "/". Sieve rules like fileinto "INBOX.Sub" have to be changed to
+  fileinto "INBOX/Sub". [Thomas Merkel]
+
+### Fix
+
+* Use new Dovecot 2.3 filter syntax for stats metrics. [Thomas Merkel]
+* Pin dovecot-core-authd to version 26.9.2-4.0. [Thomas Merkel]
+* Switch to py313-redis for the mailbox remove script. [Thomas Merkel]
+* Modernize delegated dataset setup. [Thomas Merkel]
+
+### Other
+
+* Remove packages which are provided by core-base. [Thomas Merkel]
+* Remove old manifest file, manifest.json is used only. [Thomas Merkel]
+* Update license year. [Thomas Merkel]
+
 ## 20.1.0
 
 ### New
